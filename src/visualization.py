@@ -5,7 +5,6 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
 from scipy.cluster.hierarchy import dendrogram, linkage
-
 from .clustering import ClusterEvaluation
 
 sns.set_theme(style="whitegrid")
@@ -57,8 +56,7 @@ def save_dendrogram(scaled_features: pd.DataFrame, output_path: Path) -> None:
     linked = linkage(sample, method="ward")
     fig, ax = plt.subplots(figsize=(12, 7))
     dendrogram(linked, ax=ax, truncate_mode="level", p=5, no_labels=True)
-    threshold = linked[-2, 2]
-    ax.axhline(y=threshold, color="#d62728", linestyle="--", linewidth=2, label="Chosen cut")
+    ax.axhline(y=linked[-2, 2], color="#d62728", linestyle="--", linewidth=2, label="Chosen cut")
     ax.set_title("Hierarchical Clustering Dendrogram (300-sample Ward linkage)", fontsize=14, fontweight="bold")
     ax.set_xlabel("Cluster or Sample Group")
     ax.set_ylabel("Ward Distance")
